@@ -33,204 +33,290 @@
     ]
   }
   </script>
-  <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f1015" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1c1c1d" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23b509ac'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="#about" class="nav-name">Zhiyuan Tao</a>
+      <a href="#about" class="nav-brand"><b>Zhiyuan</b> Tao</a>
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about" class="active">about</a></li>
+        <li><a href="#publications">publications</a></li>
+        <li><a href="#research">research</a></li>
+        <li><a href="#education">education</a></li>
+        <li><a href="CV.pdf" target="_blank">cv</a></li>
+        <li>
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          </button>
+        </li>
       </ul>
     </div>
   </nav>
 
-  <header class="hero" id="about">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <h1>Zhiyuan Tao</h1>
-        <p class="hero-title">Research Assistant, William &amp; Mary · M.S. in ECE, The Ohio State University</p>
-        <p class="hero-desc">
-          I work on multimodal representation learning and vision-language models, with interests in
-          compositional and structured reasoning, interpretable representations, and controlled evaluation
-          of foundation models. I received my M.S. from The Ohio State University, advised by
-          Prof. Wei-Lun Chao, and am currently a research assistant at William &amp; Mary working with
-          Prof. Qingyun Wang.
-        </p>
-        <div class="hero-links">
-          <a href="mailto:taozhiyuanair@gmail.com" class="btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Email
-          </a>
-          <a href="https://scholar.google.com/citations?user=oNvNo3oAAAAJ" class="btn btn-outline" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg>
-            Google Scholar
-          </a>
-          <a href="https://github.com/ZhiyuanTao623" class="btn btn-outline" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            GitHub
-          </a>
-          <a href="CV.pdf" class="btn btn-outline" target="_blank">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-            CV
-          </a>
-        </div>
-        <p class="hero-contact">Columbus, OH &nbsp;·&nbsp; taozhiyuanair@gmail.com</p>
-      </div>
-      <img src="avatar.jpg" alt="Portrait of Zhiyuan Tao" class="hero-avatar" width="512" height="512" />
-    </div>
-  </header>
-
   <main class="container">
 
-    <section id="publications">
-      <h2 class="section-title">Publications</h2>
-      <div class="card-list">
-        <article class="card pub-card">
-          <div class="pub-tags">
-            <span class="pub-venue">CVPR 2026 Workshop on Fine-Grained Visual Categorization (FGVC13)</span>
-            <span class="pub-venue pub-highlight">Oral Presentation</span>
-          </div>
-          <h3 class="pub-title"><a href="https://arxiv.org/pdf/2606.21838" target="_blank" rel="noopener">Beyond Flat Labels: Level-Restricted Contrastive Learning for Hierarchical Fine-Grained Vision Classification</a></h3>
-          <p class="pub-authors"><strong>Zhiyuan Tao</strong>, Srikumar Sastry, Matthew J. Thompson, Elizabeth G. Campolongo, Net Zhang, Ziheng Zhang, Hilmar Lapp, Yu Su, Tanya Berger-Wolf, Nathan Jacobs, Wei-Lun Chao, Jianyang Gu</p>
-          <p class="pub-desc">Restricting contrastive comparisons to categories at the same taxonomic level to improve hierarchical consistency and accuracy in fine-grained vision-language classification.</p>
-          <a href="level-restricted-loss.png" target="_blank" title="Open full-size figure"><img src="level-restricted-loss.png" alt="Level-Restricted Loss overview" class="pub-figure" width="1266" height="557" /></a>
-          <a href="https://arxiv.org/pdf/2606.21838" class="pub-link" target="_blank" rel="noopener">View on arXiv →</a>
-        </article>
+    <article class="about" id="about">
+      <header class="post-header">
+        <h1 class="post-title"><b>Zhiyuan</b> Tao</h1>
+        <p class="desc">Research Assistant at <a href="https://www.wm.edu/" target="_blank" rel="noopener">William &amp; Mary</a>. M.S. in ECE, <a href="https://www.osu.edu/" target="_blank" rel="noopener">The Ohio State University</a>.</p>
+      </header>
+
+      <div class="profile">
+        <img src="avatar.jpg" alt="Portrait of Zhiyuan Tao" width="512" height="512" />
+        <div class="more-info">
+          <p>Columbus, OH</p>
+          <p>taozhiyuanair [at] gmail.com</p>
+        </div>
       </div>
+
+      <div class="bio">
+        <p>
+          I work on <strong>multimodal representation learning</strong> and <strong>vision-language models</strong>,
+          with interests in compositional and structured reasoning, interpretable representations, and controlled
+          evaluation of foundation models.
+        </p>
+        <p>
+          I received my M.S. in Electrical and Computer Engineering from
+          <a href="https://www.osu.edu/" target="_blank" rel="noopener">The Ohio State University</a>, advised by
+          <a href="https://sites.google.com/view/wei-lun-harry-chao/home" target="_blank" rel="noopener">Prof. Wei-Lun Chao</a>, where I studied how hierarchical structure emerges in vision-language representations.
+          I am currently a research assistant at <a href="https://www.wm.edu/" target="_blank" rel="noopener">William &amp; Mary</a>
+          working with <a href="https://eaglew.github.io/" target="_blank" rel="noopener">Prof. Qingyun Wang</a> on the safety of vision-language models.
+        </p>
+      </div>
+    </article>
+
+    <section id="news" class="news">
+      <h2>news</h2>
+      <table>
+        <tr>
+          <th scope="row">Jun 2026</th>
+          <td>Our paper <a href="https://arxiv.org/abs/2606.21838" target="_blank" rel="noopener">Level-Restricted Contrastive Learning</a> was presented as an <strong>oral</strong> at the CVPR 2026 FGVC13 Workshop.</td>
+        </tr>
+        <tr>
+          <th scope="row">May 2026</th>
+          <td>Completed my M.S. in ECE at The Ohio State University.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="publications" class="publications">
+      <h2>publications</h2>
+      <ol class="bibliography">
+        <li>
+          <div class="pub-row">
+            <div class="pub-left">
+              <abbr class="badge" title="CVPR 2026 Workshop on Fine-Grained Visual Categorization (FGVC13)">CVPRW</abbr>
+              <a href="level-restricted-loss.png" class="preview-link" target="_blank" title="Open full-size figure">
+                <img src="level-restricted-loss.png" alt="Level-Restricted Loss overview" class="preview" width="1266" height="557" />
+              </a>
+            </div>
+            <div class="pub-body">
+              <div class="title">Beyond Flat Labels: Level-Restricted Contrastive Learning for Hierarchical Fine-Grained Vision Classification</div>
+              <div class="author"><em>Zhiyuan Tao</em>, Srikumar Sastry, Matthew J. Thompson, Elizabeth G. Campolongo, Net Zhang, Ziheng Zhang, Hilmar Lapp, Yu Su, Tanya Berger-Wolf, Nathan Jacobs, Wei-Lun Chao, Jianyang Gu</div>
+              <div class="periodical"><em>CVPR 2026 Workshop on Fine-Grained Visual Categorization (FGVC13)</em>, 2026 &nbsp;<span class="award">Oral Presentation</span></div>
+              <div class="links">
+                <button type="button" class="btn" data-toggle="abs-lrcl" aria-expanded="false">Summary</button>
+                <a href="https://arxiv.org/abs/2606.21838" class="btn" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/pdf/2606.21838" class="btn" target="_blank" rel="noopener">PDF</a>
+              </div>
+              <div class="abstract" id="abs-lrcl">
+                <p>Restricting contrastive comparisons to categories at the same taxonomic level to improve hierarchical consistency and accuracy in fine-grained vision-language classification.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section id="research">
-      <h2 class="section-title">Research Experience</h2>
-      <div class="entry-list">
-        <div class="entry">
-          <div class="entry-header">
-            <h3>Graduate Researcher, The Ohio State University</h3>
-            <span class="date-badge">2024 – 2026</span>
-          </div>
-          <p class="institution">Advisor: Prof. Wei-Lun Chao · Collaborator: Dr. Jianyang Gu</p>
-          <ul class="bullet-list">
-            <li>Investigated whether hierarchical consistency in vision-language representations requires explicit parent–child constraints or can emerge from image–text alignment alone.</li>
-            <li>Conceived and implemented <strong>level-restricted contrastive learning</strong>, which prevents valid labels at different semantic levels from acting as false negatives and balances optimization across granularities.</li>
-            <li>Built on BioCLIP and trained on TreeOfLife-10M; improved hierarchical consistency in Euclidean and hyperbolic spaces, with a <strong>30.47% relative gain</strong> in zero-shot average accuracy across levels over the prior SOTA (RCME) on iNat21.</li>
-            <li>Led method development, implementation, experimental analysis, and contribution design; presented the work orally at the CVPR 2026 FGVC Workshop.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <div class="entry-header">
-            <h3>Independent Research</h3>
-            <span class="date-badge">2026</span>
-          </div>
-          <h4 class="entry-sub">Multi-Granularity Vision–Language Learning</h4>
-          <ul class="bullet-list">
-            <li>Independently conceived and led, from formulation to writing, a controlled study of whether multi-granularity vision–language learning benefits from true semantic-level identities or from the candidate-pool structure induced by level restriction.</li>
-            <li>Constructed <strong>VG-MG50K</strong>, a 50,000-image Visual Genome benchmark with four strictly nested captions per image, controlling semantic-level identity, candidate-pool balance, and training objective while preserving image–caption membership.</li>
-            <li>Showed across ten paired seeds that balanced random partitions match true semantic levels in retrieval (equivalent within ±0.30 mean recall) once candidate-pool structure is matched, locating the restricted-softmax gain in balanced per-image pool construction.</li>
-            <li>Developed a <strong>membership-only sigmoid objective</strong> that uses only image–caption membership (no level labels), reaching the strongest controlled result: 30.41 vs. 30.00 mean recall for level-restricted softmax.</li>
-          </ul>
-          <h4 class="entry-sub">Compositional Visual Execution</h4>
-          <ul class="bullet-list">
-            <li>Investigated why learned visual operations that are individually executable fail when composed into unseen programs, using controlled grid-to-grid visual reasoning tasks.</li>
-            <li>Developed an <em>input-aligned</em> execution strategy that returns each intermediate grid through the visual interface consumed by the next operation, instead of keeping task state implicit in latent activations.</li>
-            <li>Under parameter-matched training, raised exact accuracy on held-out primitive pairs from <strong>43.5% to 88.2%</strong>, persisting on longer programs.</li>
-            <li>Isolated the interface effect in a frozen executor: changing only the state handoff raised held-out-pair accuracy from <strong>29.2% to 87.6%</strong>.</li>
-            <li>Showed with probes and boundary controls that latent states encode the intermediate grid yet fail to support composition; extended results to grounded-object operations and demonstration-recovered programs.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <div class="entry-header">
+      <h2>research experience</h2>
+      <ul class="cv-list">
+        <li class="cv-item">
+          <div class="cv-date"><span class="badge">2026 – Present</span></div>
+          <div class="cv-body">
             <h3>Research Assistant, William &amp; Mary</h3>
-            <span class="date-badge">2026 – Present</span>
+            <p class="org">Advisor: <a href="https://eaglew.github.io/" target="_blank" rel="noopener">Prof. Qingyun Wang</a></p>
+            <ul>
+              <li>Formulated a controlled test of whether increasing the difficulty of an independent benign task makes vision-language models less safe under a fixed harmful request, via a benign-Task1 / harmful-Task2 framework.</li>
+              <li>Built the full inference and evaluation pipeline across three VLMs, two safety benchmarks, and multiple benign task families.</li>
+              <li>Found that benign-task performance can drop by up to <strong>82.5 points</strong> while attack success changes by at most <strong>2.8 points</strong>; matched protocol controls revealed that response formatting alone shifts ASR by <strong>14–15 points</strong> on VLJailbreakBench.</li>
+            </ul>
           </div>
-          <p class="institution">Advisor: Prof. Qingyun Wang</p>
-          <ul class="bullet-list">
-            <li>Formulated a controlled test of whether increasing the difficulty of an independent benign task makes vision-language models less safe under a fixed harmful request, via a benign-Task1 / harmful-Task2 framework.</li>
-            <li>Built the full inference and evaluation pipeline across three VLMs, two safety benchmarks, and multiple benign task families.</li>
-            <li>Found that benign-task performance can drop by up to <strong>82.5 points</strong> while attack success changes by at most <strong>2.8 points</strong>; matched protocol controls revealed that response formatting alone shifts ASR by <strong>14–15 points</strong> on VLJailbreakBench.</li>
-          </ul>
-        </div>
-      </div>
+        </li>
+
+        <li class="cv-item">
+          <div class="cv-date"><span class="badge">2026</span></div>
+          <div class="cv-body">
+            <h3>Independent Research</h3>
+            <h4>Multi-Granularity Vision–Language Learning</h4>
+            <ul>
+              <li>Independently conceived and led, from formulation to writing, a controlled study of whether multi-granularity vision–language learning benefits from true semantic-level identities or from the candidate-pool structure induced by level restriction.</li>
+              <li>Constructed <strong>VG-MG50K</strong>, a 50,000-image Visual Genome benchmark with four strictly nested captions per image, controlling semantic-level identity, candidate-pool balance, and training objective while preserving image–caption membership.</li>
+              <li>Showed across ten paired seeds that balanced random partitions match true semantic levels in retrieval (equivalent within ±0.30 mean recall) once candidate-pool structure is matched, locating the restricted-softmax gain in balanced per-image pool construction.</li>
+              <li>Developed a <strong>membership-only sigmoid objective</strong> that uses only image–caption membership (no level labels), reaching the strongest controlled result: 30.41 vs. 30.00 mean recall for level-restricted softmax.</li>
+            </ul>
+            <h4>Compositional Visual Execution</h4>
+            <ul>
+              <li>Investigated why learned visual operations that are individually executable fail when composed into unseen programs, using controlled grid-to-grid visual reasoning tasks.</li>
+              <li>Developed an <em>input-aligned</em> execution strategy that returns each intermediate grid through the visual interface consumed by the next operation, instead of keeping task state implicit in latent activations.</li>
+              <li>Under parameter-matched training, raised exact accuracy on held-out primitive pairs from <strong>43.5% to 88.2%</strong>, persisting on longer programs.</li>
+              <li>Isolated the interface effect in a frozen executor: changing only the state handoff raised held-out-pair accuracy from <strong>29.2% to 87.6%</strong>.</li>
+              <li>Showed with probes and boundary controls that latent states encode the intermediate grid yet fail to support composition; extended results to grounded-object operations and demonstration-recovered programs.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="cv-item">
+          <div class="cv-date"><span class="badge">2024 – 2026</span></div>
+          <div class="cv-body">
+            <h3>Graduate Researcher, The Ohio State University</h3>
+            <p class="org">Advisor: <a href="https://sites.google.com/view/wei-lun-harry-chao/home" target="_blank" rel="noopener">Prof. Wei-Lun Chao</a> · Collaborator: Dr. Jianyang Gu</p>
+            <ul>
+              <li>Investigated whether hierarchical consistency in vision-language representations requires explicit parent–child constraints or can emerge from image–text alignment alone.</li>
+              <li>Conceived and implemented <strong>level-restricted contrastive learning</strong>, which prevents valid labels at different semantic levels from acting as false negatives and balances optimization across granularities.</li>
+              <li>Built on BioCLIP and trained on TreeOfLife-10M; improved hierarchical consistency in Euclidean and hyperbolic spaces, with a <strong>30.47% relative gain</strong> in zero-shot average accuracy across levels over the prior SOTA (RCME) on iNat21.</li>
+              <li>Led method development, implementation, experimental analysis, and contribution design; presented the work orally at the CVPR 2026 FGVC Workshop.</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section id="additional">
-      <h2 class="section-title">Additional Research &amp; Teaching</h2>
-      <div class="entry-list">
-        <div class="entry">
-          <div class="entry-header">
+      <h2>additional research &amp; teaching</h2>
+      <ul class="cv-list">
+        <li class="cv-item">
+          <div class="cv-date"><span class="badge">Dataset</span></div>
+          <div class="cv-body">
             <h3>Contributor, TreeOfLife-200M Dataset</h3>
+            <p class="note">Contributed to data-processing infrastructure for the TreeOfLife-200M biodiversity dataset; acknowledged by the dataset authors. <a href="https://imageomics.github.io/bioclip-2/" target="_blank" rel="noopener">BioCLIP 2 project page</a></p>
           </div>
-          <p class="entry-desc">Contributed to data-processing infrastructure for the TreeOfLife-200M biodiversity dataset; acknowledged by the dataset authors.</p>
-          <a href="https://imageomics.github.io/bioclip-2/" class="pub-link" target="_blank" rel="noopener">BioCLIP 2 project page →</a>
-        </div>
-        <div class="entry">
-          <div class="entry-header">
+        </li>
+        <li class="cv-item">
+          <div class="cv-date"><span class="badge">Teaching</span></div>
+          <div class="cv-body">
             <h3>Teaching Assistant, ECE 6001</h3>
+            <p class="org">The Ohio State University</p>
+            <p class="note">Assisted with course instruction and student support.</p>
           </div>
-          <p class="institution">The Ohio State University</p>
-          <p class="entry-desc">Assisted with course instruction and student support.</p>
-        </div>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <section id="education">
-      <h2 class="section-title">Education</h2>
-      <div class="entry-list">
-        <div class="entry">
-          <div class="entry-header">
+      <h2>education</h2>
+      <ul class="cv-list">
+        <li class="cv-item">
+          <div class="cv-date"><span class="badge">2024 – 2026</span></div>
+          <div class="cv-body">
             <h3>M.S. in Electrical and Computer Engineering (Thesis)</h3>
-            <span class="date-badge">Aug 2024 – May 2026</span>
+            <p class="org">The Ohio State University, Columbus, OH · Aug 2024 – May 2026 · Advisor: <a href="https://sites.google.com/view/wei-lun-harry-chao/home" target="_blank" rel="noopener">Wei-Lun Chao</a></p>
           </div>
-          <p class="institution">The Ohio State University, Columbus, OH · Advisor: Wei-Lun Chao</p>
-        </div>
-        <div class="entry">
-          <div class="entry-header">
+        </li>
+        <li class="cv-item">
+          <div class="cv-date"><span class="badge">2020 – 2024</span></div>
+          <div class="cv-body">
             <h3>B.S. in Information Security</h3>
-            <span class="date-badge">Sep 2020 – Jun 2024</span>
+            <p class="org">Nanjing University of Posts and Telecommunications, Nanjing, China · Sep 2020 – Jun 2024</p>
           </div>
-          <p class="institution">Nanjing University of Posts and Telecommunications, Nanjing, China</p>
-        </div>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <section id="skills">
-      <h2 class="section-title">Technical Skills</h2>
-      <dl class="skill-list">
+      <h2>technical skills</h2>
+      <dl class="skills">
         <div class="skill-row">
           <dt>Programming</dt>
-          <dd class="tag-list"><span class="tag">Python</span><span class="tag">C/C++</span><span class="tag">Bash</span></dd>
+          <dd>Python, C/C++, Bash</dd>
         </div>
         <div class="skill-row">
           <dt>Machine Learning</dt>
-          <dd class="tag-list"><span class="tag">PyTorch</span><span class="tag">Hugging Face Transformers</span><span class="tag">OpenCLIP</span><span class="tag">NumPy</span></dd>
+          <dd>PyTorch, Hugging Face Transformers, OpenCLIP, NumPy</dd>
         </div>
         <div class="skill-row">
           <dt>Research &amp; Systems</dt>
-          <dd class="tag-list"><span class="tag">Linux</span><span class="tag">Slurm</span><span class="tag">Git</span><span class="tag">LaTeX</span><span class="tag">Matplotlib</span></dd>
+          <dd>Linux, Slurm, Git, LaTeX, Matplotlib</dd>
         </div>
       </dl>
     </section>
 
+    <div class="social">
+      <div class="contact-icons">
+        <a href="mailto:taozhiyuanair@gmail.com" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5z"/></svg>
+        </a>
+        <a href="https://scholar.google.com/citations?user=oNvNo3oAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+        </a>
+        <a href="https://github.com/ZhiyuanTao623" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a href="CV.pdf" target="_blank" title="CV" aria-label="CV">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v1.6H8zm0 3.5h8v1.6H8z"/></svg>
+        </a>
+      </div>
+      <p class="contact-note">The best way to reach me is by email.</p>
+    </div>
+
   </main>
 
   <footer class="footer">
-    <p>© 2026 Zhiyuan Tao · Columbus, OH</p>
+    <p>© Copyright 2026 Zhiyuan Tao. Last updated: Nov 2026.</p>
     <div class="visitor-map">
       <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=Uue0f0MW3geAW3LRtQV68S5Rgk2cGVZYAO1TcUwsqX0&cl=ffffff&w=200"></script>
     </div>
   </footer>
+
+  <script>
+    // Abstract / summary toggles
+    document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var panel = document.getElementById(btn.getAttribute('data-toggle'));
+        var open = panel.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    // Dark-mode toggle
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var root = document.documentElement;
+      var current = root.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    // Highlight the nav link of the section in view
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+    var targets = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function updateActive() {
+      var y = window.scrollY + 120;
+      var idx = 0;
+      targets.forEach(function (el, i) { if (el && el.offsetTop <= y) idx = i; });
+      navLinks.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    }
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+  </script>
 
 </body>
 </html>
