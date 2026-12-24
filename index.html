@@ -232,8 +232,9 @@
             <h3>Independent Researcher</h3>
             <h4>Compositional Visual Reasoning · Sole-author preprint <a href="#pub-3">[3]</a></h4>
             <ul>
-              <li>Independently designed experiments to test whether decodable intermediate visual states can be reliably reused by subsequent operations in grid-based compositional execution with supplied programs.</li>
-              <li>Identified a <strong>gap between representational readability and computational reuse</strong>; developed an <strong>input-aligned intermediate-state interface</strong> that improved mean exact-grid accuracy on unseen operation pairs from <strong>43.5% to 88.2%</strong> across five matched seeds.</li>
+              <li>Independently designed experiments to test whether intermediate grid states that a Transformer can decode are also usable by subsequent operations, in grid-based compositional execution with supplied programs.</li>
+              <li>Identified a <strong>gap between what a model can decode and what it can use</strong>: on unseen pairs of familiar operations, a frozen latent executor decodes the correct intermediate grid in <strong>98.2%</strong> of trials yet reaches only <strong>43.5%</strong> final accuracy; re-encoding its own intermediate prediction through the original grid encoder raises accuracy to <strong>81.9%</strong> without retraining.</li>
+              <li>Training with <strong>grid-state re-entry</strong> reached <strong>88.2%</strong> on unseen operation pairs and <strong>90.9%</strong> on longer three-step programs (five seeds); a residual adapter on continuous hidden states reached 77.3%, recovering about three quarters of the gap.</li>
             </ul>
             <h4>Multi-Granularity Vision-Language Supervision · Sole-author manuscript <a href="#pub-4">[4]</a>, under review</h4>
             <ul>
