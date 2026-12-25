@@ -118,7 +118,7 @@ h1, h2, h3, h4 {
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
 }
 
@@ -348,14 +348,30 @@ abbr.badge {
   margin-top: 0.6rem;
 }
 
+/* Figures blend into the page: their white background takes on the page colour */
 .preview {
   display: block;
   width: 100%;
   height: auto;
-  background: #ffffff;
-  border-radius: 0.25rem;
-  box-shadow: var(--shadow);
+  mix-blend-mode: multiply;
   transition: transform 0.15s;
+}
+
+/* A white figure cannot blend into a dark page, so show it on a light card instead */
+:root[data-theme="dark"] .preview {
+  mix-blend-mode: normal;
+  background: #ffffff;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .preview {
+    mix-blend-mode: normal;
+    background: #ffffff;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+  }
 }
 
 .preview-link:hover .preview {
